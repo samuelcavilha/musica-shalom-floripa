@@ -237,7 +237,7 @@
     $(id).addEventListener("click", () => { mesVisto = Dados.somarMes(mesVisto, n); desenharCalendario(); });
   for (const tipo of ["cifras", "letras"]) {
     const chave = $("ver-" + tipo), aplicarChave = () => document.body.classList.toggle("sem-" + tipo, !chave.checked);
-    chave.checked = ler("ver-" + tipo) !== "nao";
+    chave.checked = ler("ver-" + tipo) === "sim";
     chave.addEventListener("change", () => { guardar("ver-" + tipo, chave.checked ? "sim" : "nao"); aplicarChave(); });
     aplicarChave();
   }

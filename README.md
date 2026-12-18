@@ -44,7 +44,7 @@ Para atualizar as cifras depois de mudar a biblioteca:
 node ferramentas/gerar-cifras.js caminho/para/cancoes.md
 ```
 
-As chaves **Cifras** e **Letras**, no topo, escondem esses botões; cada aparelho lembra a escolha.
+As chaves **Cifras** e **Letras**, no topo, mostram esses botões. Começam desligadas, e cada aparelho lembra a escolha.
 
 ## Calendário
 
