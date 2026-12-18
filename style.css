@@ -23,7 +23,7 @@ h1 { font-size: 22px; line-height: 1.2; font-weight: 600; }
 .obs { white-space: pre-line; margin-bottom: 16px; }
 .blocos { display: grid; gap: 24px 40px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); }
 h3 { font-size: 17px; margin-bottom: 4px; }
-dl > div { display: grid; grid-template-columns: 8.2em 1fr; gap: 12px; padding: 9px 0; border-top: 1px solid var(--linha); }
+dl > div { display: grid; grid-template-columns: 6em 1fr; gap: 10px; padding: 9px 0; border-top: 1px solid var(--linha); }
 dt { color: var(--fraco); font-size: 16px; overflow-wrap: normal; }
 dd { font-weight: 600; }
 dd span { display: block; }
