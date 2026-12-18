@@ -86,6 +86,13 @@ const Dados = (() => {
   const formatar = (data, opcoes) => new Intl.DateTimeFormat("pt-BR", { timeZone: "UTC", ...opcoes }).format(new Date(data + "T00:00:00Z"));
   const pessoas = eventos => [...new Set(eventos.flatMap(e => e.equipe.flatMap(f => f.nomes)))].sort((a, b) => a.localeCompare(b, "pt-BR"));
 
+  // "2026-12" → em que dia da semana começa (0 = domingo) e quantos dias tem
+  function mes(m) {
+    const [a, n] = m.split("-").map(Number);
+    return { inicio: new Date(Date.UTC(a, n - 1, 1)).getUTCDay(), dias: new Date(Date.UTC(a, n, 0)).getUTCDate() };
+  }
+  const somarMes = (m, n) => { const [a, b] = m.split("-").map(Number); return new Date(Date.UTC(a, b - 1 + n, 1)).toISOString().slice(0, 7); };
+
   function paraTexto(e, link) {
     const l = [`*${e.titulo}*`, formatar(e.data, { weekday: "long", day: "2-digit", month: "2-digit" }) + (e.hora ? ", " + e.hora : "")];
     if (e.local) l.push(e.local);
@@ -96,6 +103,6 @@ const Dados = (() => {
     return l.join("\n");
   }
 
-  return { lerCSV, lerData, lerHora, montar, hoje, formatar, pessoas, paraTexto };
+  return { lerCSV, lerData, lerHora, montar, hoje, formatar, pessoas, mes, somarMes, paraTexto };
 })();
 if (typeof module !== "undefined") module.exports = Dados;

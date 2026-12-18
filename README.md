@@ -44,6 +44,13 @@ Para atualizar as cifras depois de mudar a biblioteca:
 node ferramentas/gerar-cifras.js caminho/para/cancoes.md
 ```
 
+As chaves **Cifras** e **Letras**, no topo, escondem esses botões; cada aparelho lembra a escolha.
+
+## Calendário
+
+O calendário marca com uma bolinha os dias com evento e segue os filtros de nome e tipo. Tocar no dia abre
+o evento. Se houver mais de um no dia, abre o primeiro.
+
 ## O que é público
 
 **Qualquer pessoa com o link consegue ler tudo o que está na aba `Agenda`, inclusive os rascunhos.**

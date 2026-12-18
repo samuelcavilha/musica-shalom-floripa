@@ -15,6 +15,14 @@
   <div class="largura">
     <p id="subtitulo"></p>
     <h1 id="titulo">Ministério de Música</h1>
+    <section id="calendario" aria-label="Calendário de eventos" hidden>
+      <div class="mes">
+        <button type="button" id="mes-antes" aria-label="Mês anterior">‹</button>
+        <h2 id="mes-nome" aria-live="polite"></h2>
+        <button type="button" id="mes-depois" aria-label="Próximo mês">›</button>
+      </div>
+      <div id="dias"></div>
+    </section>
     <div id="filtros" hidden>
       <label>Ver escalas de
         <select id="pessoa"><option value="">Todos</option></select>
@@ -22,6 +30,10 @@
       <label>Tipo
         <select id="tipo"><option value="">Todos</option></select>
       </label>
+      <div class="chaves" role="group" aria-label="Botões nas músicas">
+        <label><input type="checkbox" role="switch" id="ver-cifras" checked> Cifras</label>
+        <label><input type="checkbox" role="switch" id="ver-letras" checked> Letras</label>
+      </div>
     </div>
     <div id="destaque"></div>
   </div>

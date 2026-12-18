@@ -40,3 +40,10 @@ test("hoje segue o horário de Brasília", () => {
 test("texto do WhatsApp", () =>
   assert.equal(D.paraTexto(um("Data,Hora,Título,Vocal,Final\n20/12/2026,19:00,Missa,Ana,Rainha"), "L"),
     "*Missa*\ndomingo, 20/12, 19h\n\n*Equipe*\nVocal: Ana\n\n*Músicas*\nFinal: Rainha\n\nL"));
+
+test("calendário: começo, tamanho e virada do mês", () => {
+  assert.deepEqual(D.mes("2026-12"), { inicio: 2, dias: 31 });
+  assert.deepEqual(D.mes("2028-02"), { inicio: 2, dias: 29 });
+  assert.equal(D.somarMes("2026-12", 1), "2027-01");
+  assert.equal(D.somarMes("2027-01", -1), "2026-12");
+});

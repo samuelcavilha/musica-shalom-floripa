@@ -5,7 +5,7 @@
   const ler = k => { try { return localStorage.getItem(k) || ""; } catch { return ""; } };
   const CACHE = "agenda:" + CONFIG.csv;
   const CACHE_CANTOS = "cantos:" + CONFIG.cantos;
-  let eventos = [], cantos = Cantos.juntar(CIFRAS), atual = null, abertaAqui = false;
+  let eventos = [], cantos = Cantos.juntar(CIFRAS), atual = null, abertaAqui = false, mesVisto = "";
 
   function el(tag, props = {}, ...filhos) {
     const n = Object.assign(document.createElement(tag), props);
@@ -32,7 +32,7 @@
     setTimeout(() => { botao.textContent = antes; }, 2500);
   }
 
-  const linkFora = (texto, href) => el("a", { href, target: "_blank", rel: "noopener noreferrer" }, texto);
+  const linkFora = (texto, href) => el("a", { className: "ver-letra", href, target: "_blank", rel: "noopener noreferrer" }, texto);
   const linkLetra = (nome, c) => {
     const href = (c && c.letra) || Cantos.buscaLetra(nome, c);
     return href ? linkFora(c && c.letra ? "Letra" : "Buscar letra", href) : null;
@@ -40,7 +40,7 @@
 
   function musica(nome, momento) {
     const c = Cantos.achar(cantos, nome, momento);
-    const cifra = c && c.partes.length ? el("a", { href: "#cifra-" + Cantos.chave(c.titulo) }, "Cifra") : null;
+    const cifra = c && c.partes.length ? el("a", { className: "ver-cifra", href: "#cifra-" + Cantos.chave(c.titulo) }, "Cifra") : null;
     if (cifra) cifra.addEventListener("click", () => { abertaAqui = true; });
     const letra = linkLetra(nome, c);
     return el("div", { className: "musica" }, el("span", {}, nome),
@@ -110,9 +110,38 @@
       corpo(e));
   }
 
+  function passa(e) {
+    const pessoa = $("pessoa").value, tipo = $("tipo").value;
+    return (!pessoa || e.equipe.some(f => f.nomes.includes(pessoa))) && (!tipo || e.tipo === tipo);
+  }
+
+  function irPara(id) {
+    if (location.hash === "#" + id) irParaLink(); else location.hash = id;
+  }
+
+  function desenharCalendario() {
+    const hoje = Dados.hoje(), { inicio, dias } = Dados.mes(mesVisto), doMes = {};
+    for (const e of eventos) if (e.data.startsWith(mesVisto) && passa(e)) (doMes[e.data] ??= []).push(e);
+    $("mes-nome").textContent = Dados.formatar(mesVisto + "-01", { month: "long", year: "numeric" });
+    const celulas = [..."DSTQQSS"].map(d => el("span", { className: "semana", ariaHidden: "true" }, d));
+    for (let d = 1; d <= dias; d++) {
+      const data = mesVisto + "-" + String(d).padStart(2, "0"), lista = doMes[data];
+      const c = el(lista ? "button" : "span", { className: "casa" + (data === hoje ? " hoje" : "") }, String(d));
+      if (lista) {
+        c.type = "button";
+        c.title = lista.map(e => [e.hora, e.titulo].filter(Boolean).join(" ")).join("\n");
+        c.setAttribute("aria-label", Dados.formatar(data, { day: "numeric", month: "long" }) + ": " + c.title.replace(/\n/g, "; "));
+        c.addEventListener("click", () => irPara(lista[0].id));
+      }
+      if (data === hoje) c.setAttribute("aria-current", "date");
+      if (d === 1) c.style.gridColumnStart = inicio + 1;
+      celulas.push(c);
+    }
+    $("dias").replaceChildren(...celulas);
+  }
+
   function desenhar() {
     const pessoa = $("pessoa").value, tipo = $("tipo").value, hoje = Dados.hoje();
-    const passa = e => (!pessoa || e.equipe.some(f => f.nomes.includes(pessoa))) && (!tipo || e.tipo === tipo);
     const futuros = eventos.filter(e => e.data >= hoje && passa(e));
     const passados = eventos.filter(e => e.data < hoje && passa(e)).reverse();
     const [primeiro, ...resto] = futuros;
@@ -125,6 +154,9 @@
           onde(primeiro) ? el("p", {}, onde(primeiro)) : null,
           corpo(primeiro))
       : el("p", { className: "quando" }, pessoa || tipo ? "Nada marcado com esse filtro." : "Nenhum evento marcado por enquanto."));
+
+    mesVisto = (primeiro ? primeiro.data : hoje).slice(0, 7);
+    desenharCalendario();
 
     $("proximos").replaceChildren(...(resto.length ? [el("h2", {}, "Depois"), ...resto.map(cartao)] : []));
     $("anteriores").hidden = !passados.length;
@@ -153,7 +185,7 @@
     eventos = r.eventos;
     opcoes("pessoa", Dados.pessoas(eventos));
     opcoes("tipo", [...new Set(eventos.map(e => e.tipo))].sort());
-    $("filtros").hidden = !eventos.length;
+    $("filtros").hidden = $("calendario").hidden = !eventos.length;
     const recados = [recado, r.avisos.length ? `Data inválida na planilha: linha ${r.avisos.join(", ")}.` : "",
       CONFIG.csv === "exemplo.csv" ? "Esta é uma demonstração, com nomes e datas fictícios." : ""].filter(Boolean);
     $("aviso").textContent = recados.join(" ");
@@ -201,6 +233,14 @@
   $("titulo").textContent = CONFIG.titulo;
   $("subtitulo").textContent = CONFIG.subtitulo;
   for (const id of ["pessoa", "tipo"]) $(id).addEventListener("change", () => { guardar(id, $(id).value); desenhar(); });
+  for (const [id, n] of [["mes-antes", -1], ["mes-depois", 1]])
+    $(id).addEventListener("click", () => { mesVisto = Dados.somarMes(mesVisto, n); desenharCalendario(); });
+  for (const tipo of ["cifras", "letras"]) {
+    const chave = $("ver-" + tipo), aplicarChave = () => document.body.classList.toggle("sem-" + tipo, !chave.checked);
+    chave.checked = ler("ver-" + tipo) !== "nao";
+    chave.addEventListener("change", () => { guardar("ver-" + tipo, chave.checked ? "sim" : "nao"); aplicarChave(); });
+    aplicarChave();
+  }
   addEventListener("hashchange", e => {
     const voltando = new URL(e.oldURL).hash.startsWith("#cifra-");
     if (!mostrarCifra() && !voltando) irParaLink(); // ao fechar a cifra, fica onde estava
