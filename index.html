@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#5a1533">
+<title>Ministério de Música</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%235a1533'/><path d='M12 23V9l11-2v13' fill='none' stroke='%23fff' stroke-width='2.5'/><circle cx='9.5' cy='23' r='3' fill='%23fff'/><circle cx='20.5' cy='20' r='3' fill='%23fff'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="largura">
+    <p id="subtitulo"></p>
+    <h1 id="titulo">Ministério de Música</h1>
+    <div id="filtros" hidden>
+      <label>Ver escalas de
+        <select id="pessoa"><option value="">Todos</option></select>
+      </label>
+      <label>Tipo
+        <select id="tipo"><option value="">Todos</option></select>
+      </label>
+    </div>
+    <div id="destaque"></div>
+  </div>
+</header>
+<main class="largura">
+  <p id="aviso" role="status" hidden></p>
+  <section id="proximos" aria-live="polite"><p class="vazio">Carregando a agenda…</p></section>
+  <details id="anteriores" hidden><summary></summary><div></div></details>
+</main>
+<footer class="largura"><p id="rodape"></p></footer>
+<noscript><p class="largura">Ative o JavaScript para ver a agenda.</p></noscript>
+<script src="config.js"></script>
+<script src="dados.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

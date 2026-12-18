@@ -1,0 +1,63 @@
+:root {
+  color-scheme: light dark;
+  --fundo: light-dark(#fffdfb, #1a0f14); --cartao: light-dark(#ffffff, #26171e);
+  --texto: light-dark(#2a1620, #f5e9ee); --fraco: light-dark(#6d5560, #c0a5b0);
+  --linha: light-dark(#ecdfe4, #432c36); --vinho: #5a1533; --ouro: #f6cf7d;
+  --acento: light-dark(#8a1f4d, #f2a5c3);
+}
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--fundo); color: var(--texto); font: 17px/1.5 system-ui, "Segoe UI", Roboto, sans-serif; overflow-wrap: anywhere; }
+h1, h2, h3, p, dl, dd { margin: 0; }
+.largura { width: min(100% - 32px, 820px); margin-inline: auto; }
+
+header { background: var(--vinho); color: #fff; padding: 28px 0 36px; }
+#subtitulo { color: var(--ouro); font-weight: 600; }
+h1 { font-size: 22px; line-height: 1.2; font-weight: 600; }
+#destaque { margin-top: 28px; }
+.quando { color: var(--ouro); font-weight: 600; }
+#destaque h2 { font-size: clamp(32px, 8vw, 48px); line-height: 1.08; margin: 4px 0 10px; text-wrap: balance; }
+.data { font-size: 20px; font-weight: 600; }
+.data::first-letter { text-transform: uppercase; }
+
+.corpo { margin-top: 20px; }
+.obs { white-space: pre-line; margin-bottom: 16px; }
+.blocos { display: grid; gap: 24px 40px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); }
+h3 { font-size: 17px; margin-bottom: 4px; }
+dl > div { display: grid; grid-template-columns: 8.2em 1fr; gap: 12px; padding: 9px 0; border-top: 1px solid var(--linha); }
+dt { color: var(--fraco); font-size: 16px; overflow-wrap: normal; }
+dd { font-weight: 600; }
+dd span { display: block; }
+mark { background: var(--ouro); color: #2a1620; border-radius: 4px; padding: 0 5px; }
+header dl > div { border-color: #ffffff2e; }
+header dt { color: #f0d3de; }
+
+button { font: inherit; font-weight: 600; min-height: 46px; margin-top: 20px; padding: 8px 18px; border-radius: 10px; border: 1.5px solid var(--acento); background: none; color: var(--acento); cursor: pointer; }
+header button { border-color: var(--ouro); color: var(--ouro); }
+:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
+
+main { padding: 24px 0; }
+#aviso { background: light-dark(#fdf0d0, #463512); padding: 12px 16px; border-radius: 10px; margin-bottom: 20px; }
+#filtros { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; max-width: 480px; }
+#filtros label { color: #f0d3de; }
+#filtros select { color: #fff; background: #6f2143; border-color: #ffffff3d; }
+#filtros option { color: #2a1620; background: #fff; }
+label { color: var(--fraco); font-size: 15px; }
+select { display: block; width: 100%; min-height: 46px; margin-top: 4px; padding: 8px 10px; font: inherit; font-size: 17px; color: var(--texto); background: var(--cartao); border: 1.5px solid var(--linha); border-radius: 10px; }
+main h2 { font-size: 24px; margin-bottom: 12px; }
+.vazio { color: var(--fraco); }
+
+.evento { background: var(--cartao); border: 1px solid var(--linha); border-radius: 14px; margin-bottom: 12px; scroll-margin-top: 12px; }
+.evento > summary { display: flex; align-items: center; gap: 16px; padding: 14px 16px; cursor: pointer; list-style: none; }
+.evento > summary::-webkit-details-marker { display: none; }
+.evento > summary::after { content: ""; flex: none; margin-left: auto; width: 9px; height: 9px; border: solid var(--fraco); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.evento[open] > summary::after { transform: rotate(-135deg); }
+.evento .corpo { margin: 0; padding: 4px 16px 18px; }
+.dia { flex: none; width: 48px; text-align: center; line-height: 1.1; color: var(--acento); font-size: 15px; }
+.dia b { display: block; font-size: 28px; }
+.nome strong, .nome small { display: block; }
+.nome strong { font-size: 18px; line-height: 1.3; }
+.nome small { color: var(--fraco); font-size: 15px; }
+.nome .minha { color: var(--acento); font-weight: 600; }
+#anteriores { margin-top: 28px; }
+#anteriores > summary { font-weight: 600; padding: 12px 0; cursor: pointer; color: var(--fraco); }
+footer { color: var(--fraco); font-size: 15px; padding-bottom: 32px; }
