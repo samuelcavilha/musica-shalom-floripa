@@ -2,7 +2,7 @@
 // A agenda em si fica guardada pelo app.js.
 const NOME = "pagina-v1";
 self.addEventListener("install", e => e.waitUntil(
-  caches.open(NOME).then(c => c.addAll(["./", "style.css", "config.js", "dados.js", "app.js"])).then(() => self.skipWaiting())));
+  caches.open(NOME).then(c => c.addAll(["./", "style.css", "config.js", "dados.js", "cifras.js", "cantos.js", "app.js"])).then(() => self.skipWaiting())));
 self.addEventListener("activate", e => e.waitUntil(self.clients.claim()));
 self.addEventListener("fetch", e => {
   if (e.request.method !== "GET" || new URL(e.request.url).origin !== location.origin) return;

@@ -24,6 +24,26 @@ Cada linha da aba `Agenda` é um evento. A mudança aparece na página em alguns
   e acrescente o mesmo nome em `equipe`, no `config.js`; sem isso ela aparece entre as músicas.
 - Para sugerir mais músicas, acrescente linhas no fim da aba `Cantos`.
 
+## Cifras e letras
+
+Cada música da escala mostra os botões que tiver:
+
+- **Cifra**: aparece quando a música está na biblioteca (`cifras.js`, só acordes). Dá para mudar o tom.
+- **Letra**: abre o link da coluna `Letra` da aba `Cantos`. Sem link, vira **Buscar letra**, uma busca no Google.
+
+A página aceita variações como "Sois o caminho (Kyrios)" ou "Renova o mundo (40 anos)". Na dúvida entre duas
+músicas, não mostra a cifra. Para ensinar outro nome, use a coluna `Também chamada` da aba `Cantos`
+(mais de um: separe com ponto e vírgula).
+
+As colunas `Também chamada` e `Letra` só valem depois de publicar a aba `Cantos` como CSV e colar o link em
+`cantos`, no `config.js`. As letras não ficam no site porque têm direitos autorais.
+
+Para atualizar as cifras depois de mudar a biblioteca:
+
+```
+node ferramentas/gerar-cifras.js caminho/para/cancoes.md
+```
+
 ## O que é público
 
 **Qualquer pessoa com o link consegue ler tudo o que está na aba `Agenda`, inclusive os rascunhos.**
@@ -56,5 +76,7 @@ node --test testes/*.test.js    # testes da leitura da planilha
 
 - `config.js`: título, link da planilha e funções da equipe
 - `dados.js`: lê o CSV e separa evento, equipe e músicas
+- `cantos.js`: acha a música pelo nome e muda o tom
+- `cifras.js`: cifras, gerado pela ferramenta acima
 - `app.js`: monta a tela
 - `sw.js`: guarda uma cópia para abrir sem internet

@@ -31,10 +31,33 @@
   <section id="proximos" aria-live="polite"><p class="vazio">Carregando a agenda…</p></section>
   <details id="anteriores" hidden><summary></summary><div></div></details>
 </main>
+<dialog id="cifra" aria-labelledby="cifra-titulo">
+  <div class="topo">
+    <div class="largura">
+      <button type="button" id="cifra-fechar">Fechar</button>
+      <h2 id="cifra-titulo"></h2>
+      <p id="cifra-info"></p>
+      <div class="tom">
+        <span>Tom</span>
+        <button type="button" id="tom-menos" aria-label="Descer meio tom">−</button>
+        <strong id="cifra-tom" aria-live="polite"></strong>
+        <button type="button" id="tom-mais" aria-label="Subir meio tom">+</button>
+        <button type="button" id="tom-original" hidden>Original</button>
+      </div>
+    </div>
+  </div>
+  <div class="largura">
+    <p id="cifra-aviso" class="nota">As observações e o capotraste valem para o tom original.</p>
+    <div id="cifra-partes"></div>
+    <p id="cifra-letra" class="links"></p>
+  </div>
+</dialog>
 <footer class="largura"><p id="rodape"></p></footer>
 <noscript><p class="largura">Ative o JavaScript para ver a agenda.</p></noscript>
 <script src="config.js"></script>
 <script src="dados.js"></script>
+<script src="cifras.js"></script>
+<script src="cantos.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

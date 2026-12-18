@@ -61,3 +61,28 @@ main h2 { font-size: 24px; margin-bottom: 12px; }
 #anteriores { margin-top: 28px; }
 #anteriores > summary { font-weight: 600; padding: 12px 0; cursor: pointer; color: var(--fraco); }
 footer { color: var(--fraco); font-size: 15px; padding-bottom: 32px; }
+
+.musica + .musica { margin-top: 6px; }
+.links { display: flex; flex-wrap: wrap; gap: 0 22px; }
+.links a { display: inline-block; padding: 7px 0; font-size: 16px; font-weight: 500; color: var(--acento); text-underline-offset: 4px; }
+header .links a { color: var(--ouro); }
+
+#cifra { width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 0 0 40px; border: 0; background: var(--fundo); color: var(--texto); overflow-y: auto; }
+#cifra .topo { position: sticky; top: 0; background: var(--vinho); color: #fff; padding: 12px 0 14px; }
+#cifra .topo button { margin: 0; border-color: var(--ouro); color: var(--ouro); }
+#cifra-fechar { float: right; margin-left: 16px !important; }
+#cifra h2 { font-size: 24px; line-height: 1.2; text-wrap: balance; }
+#cifra-info { color: #f0d3de; font-size: 15px; }
+.tom { clear: both; display: flex; align-items: center; gap: 10px; padding-top: 12px; }
+.tom strong { min-width: 2.6em; text-align: center; font-size: 22px; }
+.tom button { min-width: 46px; }
+.tom > * { flex: none; }
+#cifra-partes section { margin-top: 24px; }
+#cifra-partes h3 { color: var(--fraco); font-weight: 600; }
+.acordes { font-size: 21px; font-weight: 600; line-height: 1.6; white-space: pre-wrap; }
+.acordes i { color: var(--fraco); font-style: normal; font-weight: 400; opacity: .6; }
+.nota { color: var(--fraco); font-size: 16px; }
+#cifra-aviso { margin-top: 20px; }
+#cifra-letra { margin-top: 24px; }
+[hidden] { display: none !important; }
+body:has(dialog[open]) { overflow: hidden; }

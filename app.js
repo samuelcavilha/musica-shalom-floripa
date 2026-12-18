@@ -4,7 +4,8 @@
   const guardar = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
   const ler = k => { try { return localStorage.getItem(k) || ""; } catch { return ""; } };
   const CACHE = "agenda:" + CONFIG.csv;
-  let eventos = [];
+  const CACHE_CANTOS = "cantos:" + CONFIG.cantos;
+  let eventos = [], cantos = Cantos.juntar(CIFRAS), atual = null, abertaAqui = false;
 
   function el(tag, props = {}, ...filhos) {
     const n = Object.assign(document.createElement(tag), props);
@@ -31,6 +32,53 @@
     setTimeout(() => { botao.textContent = antes; }, 2500);
   }
 
+  const linkFora = (texto, href) => el("a", { href, target: "_blank", rel: "noopener noreferrer" }, texto);
+  const linkLetra = (nome, c) => {
+    const href = (c && c.letra) || Cantos.buscaLetra(nome, c);
+    return href ? linkFora(c && c.letra ? "Letra" : "Buscar letra", href) : null;
+  };
+
+  function musica(nome, momento) {
+    const c = Cantos.achar(cantos, nome, momento);
+    const cifra = c && c.partes.length ? el("a", { href: "#cifra-" + Cantos.chave(c.titulo) }, "Cifra") : null;
+    if (cifra) cifra.addEventListener("click", () => { abertaAqui = true; });
+    const letra = linkLetra(nome, c);
+    return el("div", { className: "musica" }, el("span", {}, nome),
+      cifra || letra ? el("span", { className: "links" }, cifra, letra) : null);
+  }
+
+  function desenharCifra() {
+    const { c, n } = atual, tom = Cantos.mudarTom(c.tom, n);
+    $("cifra-titulo").textContent = c.titulo;
+    $("cifra-info").textContent = [c.autor, c.meta].filter(Boolean).join(" · ");
+    $("cifra-tom").textContent = tom || (n ? (n > 0 ? "+" : "−") + Math.abs(n) : "original");
+    $("tom-original").hidden = !n;
+    $("cifra-letra").replaceChildren(linkLetra(c.titulo, c) || "");
+    $("cifra-aviso").hidden = !n || !(/capo/.test(c.meta) || c.partes.some(p => p.obs));
+    $("cifra-partes").replaceChildren(...c.partes.map(p => el("section", {},
+      el("h3", {}, p.p),
+      el("div", { className: "acordes" }, ...Cantos.transpor(p.a, n, tom).split("\n").map(l => el("p", {}, ...l.split(/([|]+)/).map(x => /^[|]+$/.test(x) ? el("i", {}, x) : x)))),
+      p.obs ? el("p", { className: "nota" }, p.obs) : null)));
+  }
+
+  // A cifra abre pelo endereço (#cifra-...): dá para mandar o link, e o botão voltar do celular fecha.
+  function mostrarCifra() {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const c = id.startsWith("cifra-") && cantos.find(x => x.partes.length && "cifra-" + Cantos.chave(x.titulo) === id);
+    if (c) {
+      atual = { c, n: 0 };
+      desenharCifra();
+      if (!$("cifra").open) $("cifra").showModal();
+      $("cifra").scrollTop = 0;
+    } else if ($("cifra").open) $("cifra").close();
+    return !!c;
+  }
+
+  function fecharCifra() {
+    if (abertaAqui) { abertaAqui = false; history.back(); }
+    else { history.replaceState(null, "", location.pathname + location.search); mostrarCifra(); }
+  }
+
   function corpo(e) {
     const eu = ler("pessoa");
     const lista = (titulo, itens) => itens.length
@@ -42,7 +90,7 @@
     return el("div", { className: "corpo" },
       e.obs ? el("p", { className: "obs" }, e.obs) : null,
       el("div", { className: "blocos" },
-        lista("Músicas", e.musicas.map(m => [m.momento, m.cantos.map(c => el("span", {}, c))])),
+        lista("Músicas", e.musicas.map(m => [m.momento, m.cantos.map(c => musica(c, m.momento))])),
         lista("Equipe", e.equipe.map(f => [f.funcao, nomes(f.nomes)]))),
       e.musicas.length || e.equipe.length ? null : el("p", { className: "obs" }, "Escala e músicas ainda não definidas."),
       botao);
@@ -113,12 +161,27 @@
     desenhar();
   }
 
+  // Apelidos e links de letra da aba Cantos. Sem ela, as cifras funcionam do mesmo jeito.
+  async function carregarCantos() {
+    if (!CONFIG.cantos) return;
+    let texto = ler(CACHE_CANTOS);
+    try {
+      const r = await fetch(CONFIG.cantos, { cache: "no-store", signal: AbortSignal.timeout(15000) });
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      texto = await r.text();
+      guardar(CACHE_CANTOS, texto);
+    } catch (erro) { console.error(erro); }
+    if (texto) cantos = Cantos.juntar(CIFRAS, Dados.lerCSV(texto));
+  }
+
   async function carregar() {
     const hora = t => new Date(t).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+    const esperaCantos = carregarCantos();
     try {
       const resposta = await fetch(CONFIG.csv, { cache: "no-store", signal: AbortSignal.timeout(15000) });
       if (!resposta.ok) throw new Error("HTTP " + resposta.status);
       const texto = await resposta.text();
+      await esperaCantos;
       aplicar(texto);
       guardar(CACHE, JSON.stringify({ texto, em: Date.now() }));
       $("rodape").textContent = "Atualizado em " + hora(Date.now()) + ". Mudanças na planilha levam alguns minutos para aparecer.";
@@ -131,14 +194,23 @@
         $("proximos").replaceChildren(el("p", { className: "vazio" }, "Não consegui abrir a agenda. Confira a internet e recarregue a página."));
       }
     }
-    irParaLink();
+    if (!$("cifra").open) irParaLink();
   }
 
   document.title = CONFIG.titulo + " · " + CONFIG.subtitulo;
   $("titulo").textContent = CONFIG.titulo;
   $("subtitulo").textContent = CONFIG.subtitulo;
   for (const id of ["pessoa", "tipo"]) $(id).addEventListener("change", () => { guardar(id, $(id).value); desenhar(); });
-  addEventListener("hashchange", irParaLink);
+  addEventListener("hashchange", e => {
+    const voltando = new URL(e.oldURL).hash.startsWith("#cifra-");
+    if (!mostrarCifra() && !voltando) irParaLink(); // ao fechar a cifra, fica onde estava
+  });
+  $("tom-menos").addEventListener("click", () => { atual.n = (atual.n - 1) % 12; desenharCifra(); });
+  $("tom-mais").addEventListener("click", () => { atual.n = (atual.n + 1) % 12; desenharCifra(); });
+  $("tom-original").addEventListener("click", () => { atual.n = 0; desenharCifra(); $("tom-mais").focus(); });
+  $("cifra-fechar").addEventListener("click", fecharCifra);
+  $("cifra").addEventListener("cancel", e => { e.preventDefault(); fecharCifra(); });
+  mostrarCifra();
   carregar();
   if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
 }
