@@ -5,10 +5,14 @@ const CONFIG = {
 
   // Link da aba "Agenda" publicada como CSV (Arquivo → Compartilhar → Publicar na web).
   // Enquanto for "exemplo.csv", a página mostra dados fictícios.
-  csv: "exemplo.csv",
+  csv: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRWFUGddjQGvkNeZSD1Kda8jWvElgbw8kd2_2jfbtWatXqKyOTdrCgDRyY-9-O5llLLAHU_9Rhn_pNv/pub?gid=819218294&single=true&output=csv",
 
   // Colunas da planilha que são funções da equipe. Qualquer outra coluna que
   // não seja do evento (Data, Hora, Tipo...) aparece como momento musical.
-  equipe: ["Líder", "Vocal", "Violão", "Teclado", "Bateria", "Baixo", "Guitarra"],
+  equipe: [
+    "Base masculina", "Base feminina", "Contralto", "Violão", "Teclado", "Baixo", "Cajon",
+    "Solo do Salmo", "Solo da ação de graças",
+    "Líder", "Vocal", "Bateria", "Guitarra", // só aparecem se a planilha tiver essas colunas
+  ],
 };
 if (typeof module !== "undefined") module.exports = CONFIG;

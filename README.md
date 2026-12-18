@@ -13,14 +13,15 @@ Cada linha da aba `Agenda` é um evento. A mudança aparece na página em alguns
 | Hora | `19:00` |
 | Tipo | Missa, Ensaio ou Evento |
 | Rascunho | `Sim` esconde o evento da página. Deixe vazio para mostrar. |
-| Líder, Vocal, Violão... | Primeiro nome. Mais de uma pessoa: separe com vírgula. |
-| Entrada, Glória, Salmo... | Nome da música. A lista é só sugestão: pode digitar outra. |
+| Base masculina, Violão, Solo do Salmo... | Primeiro nome. Mais de uma pessoa: separe com vírgula. |
+| Entrada, Vela, Comunhão... | Nome da música. A lista é só sugestão: pode digitar outra. |
 | Outras músicas | Uma por linha (Ctrl+Enter quebra a linha). Boa para ensaios. |
 
 - Coluna vazia não aparece na página.
 - Escreva o nome da pessoa sempre igual: "Ana" e "Aninha" viram duas pessoas no filtro.
-- Para um momento novo (Preces, Elevação...), insira uma coluna com esse nome. Não precisa mexer no código.
-- Não mude o nome da coluna `Data` nem o das colunas da equipe.
+- Para um momento novo (Aspersão, Sequência...), insira uma coluna com esse nome. Não precisa mexer no código.
+- Não mude o nome da coluna `Data` nem o das colunas da equipe. Para uma função nova, crie a coluna
+  e acrescente o mesmo nome em `equipe`, no `config.js`; sem isso ela aparece entre as músicas.
 - Para sugerir mais músicas, acrescente linhas no fim da aba `Cantos`.
 
 ## O que é público
