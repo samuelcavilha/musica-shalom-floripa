@@ -9,7 +9,7 @@ const CONFIG = {
 
   // Link da aba "Cantos" publicada como CSV, para os links de letra e os apelidos.
   // Pode ficar vazio: as cifras funcionam sem ele.
-  cantos: "",
+  cantos: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRWFUGddjQGvkNeZSD1Kda8jWvElgbw8kd2_2jfbtWatXqKyOTdrCgDRyY-9-O5llLLAHU_9Rhn_pNv/pub?gid=954989916&single=true&output=csv",
 
   // Colunas da planilha que são funções da equipe. Qualquer outra coluna que
   // não seja do evento (Data, Hora, Tipo...) aparece como momento musical.
