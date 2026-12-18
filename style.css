@@ -68,7 +68,7 @@ footer { color: var(--fraco); font-size: 15px; padding-bottom: 32px; }
 header .links a { color: var(--ouro); }
 
 #cifra { width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 0 0 40px; border: 0; background: var(--fundo); color: var(--texto); overflow-y: auto; }
-#cifra .topo { position: sticky; top: 0; background: var(--vinho); color: #fff; padding: 12px 0 14px; }
+#cifra .topo { position: sticky; top: 0; z-index: 1; background: var(--vinho); color: #fff; padding: 12px 0 14px; }
 #cifra .topo button { margin: 0; border-color: var(--ouro); color: var(--ouro); }
 #cifra-fechar { float: right; margin-left: 16px !important; }
 #cifra h2 { font-size: 24px; line-height: 1.2; text-wrap: balance; }
@@ -80,7 +80,7 @@ header .links a { color: var(--ouro); }
 #cifra-partes section { margin-top: 24px; }
 #cifra-partes h3 { color: var(--fraco); font-weight: 600; }
 .acordes { font-size: 21px; font-weight: 600; line-height: 1.6; white-space: pre-wrap; }
-.acordes i { color: var(--fraco); font-style: normal; font-weight: 400; opacity: .6; }
+.acordes i { color: var(--fraco); font-style: normal; font-weight: 400; }
 .nota { color: var(--fraco); font-size: 16px; }
 #cifra-aviso { margin-top: 20px; }
 #cifra-letra { margin-top: 24px; }
