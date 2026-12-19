@@ -229,17 +229,7 @@
     if (!$("cifra").open) irParaLink();
   }
 
-  function pintar() {
-    document.documentElement.dataset.cores = $("cores").value;
-    document.documentElement.style.colorScheme = $("modo").value;
-    document.querySelector("meta[name=theme-color]").content = getComputedStyle(document.querySelector("header")).backgroundColor;
-  }
-  // Provador de cores: temporário, até a escolha.
-  $("cores").value = ler("cores") || CONFIG.cores;
-  $("modo").value = ler("modo") || "light dark";
-  for (const id of ["cores", "modo"]) $(id).addEventListener("change", () => { guardar(id, $(id).value); pintar(); });
-  pintar();
-
+  document.querySelector("meta[name=theme-color]").content = getComputedStyle(document.querySelector("header")).backgroundColor;
   document.title = CONFIG.titulo + " · " + CONFIG.subtitulo;
   $("titulo").textContent = CONFIG.titulo;
   $("subtitulo").textContent = CONFIG.subtitulo;

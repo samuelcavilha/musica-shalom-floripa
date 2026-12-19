@@ -113,6 +113,3 @@ body:has(dialog[open]) { overflow: hidden; }
   #filtros { width: calc(50% - 20px); max-width: none; }
   #destaque .corpo { clear: both; }
 }
-
-/* Só para escolher as cores; sai quando a escolha estiver feita. */
-#provador { position: fixed; z-index: 5; right: 12px; bottom: 12px; display: grid; gap: 8px; width: 250px; padding: 8px 12px 12px; border-radius: 14px; background: var(--cartao); border: 1px solid var(--linha); box-shadow: 0 6px 24px #0005; }

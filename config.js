@@ -3,8 +3,8 @@ const CONFIG = {
   titulo: "Ministério de Música",
   subtitulo: "Shalom Florianópolis",
 
-  // Esquema de cores: um dos nomes do cores.css.
-  cores: "vinho",
+  // Esquema de cores: vinho, noite, mata, petroleo, roxo, grafite, claro ou ceu (veja cores.css).
+  cores: "petroleo",
 
   // Link da aba "Agenda" publicada como CSV (Arquivo → Compartilhar → Publicar na web).
   // Enquanto for "exemplo.csv", a página mostra dados fictícios.

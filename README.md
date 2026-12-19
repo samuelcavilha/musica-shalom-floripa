@@ -51,6 +51,12 @@ As chaves **Cifras** e **Letras**, no topo, mostram esses botões. Começam desl
 O calendário marca com uma bolinha os dias com evento e segue os filtros de nome e tipo. Tocar no dia abre
 o evento. Se houver mais de um no dia, abre o primeiro.
 
+## Cores
+
+O esquema em uso fica em `cores`, no `config.js`. Para trocar, escreva outro nome: `vinho`, `noite`, `mata`,
+`petroleo`, `roxo`, `grafite`, `claro` ou `ceu`. Todos estão no `cores.css` e têm versão clara e escura, que segue
+o aparelho de cada pessoa.
+
 ## O que é público
 
 **Qualquer pessoa com o link consegue ler tudo o que está na aba `Agenda`, inclusive os rascunhos.**
@@ -81,7 +87,8 @@ python3 -m http.server 8000     # abre em http://localhost:8000
 node --test testes/*.test.js    # testes da leitura da planilha
 ```
 
-- `config.js`: título, link da planilha e funções da equipe
+- `cores.css`: esquemas de cores
+- `config.js`: título, cores, link da planilha e funções da equipe
 - `dados.js`: lê o CSV e separa evento, equipe e músicas
 - `cantos.js`: acha a música pelo nome e muda o tom
 - `cifras.js`: cifras, gerado pela ferramenta acima
