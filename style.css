@@ -1,20 +1,13 @@
-:root {
-  color-scheme: light dark;
-  --fundo: light-dark(#fffdfb, #1a0f14); --cartao: light-dark(#ffffff, #26171e);
-  --texto: light-dark(#2a1620, #f5e9ee); --fraco: light-dark(#6d5560, #c0a5b0);
-  --linha: light-dark(#ecdfe4, #432c36); --vinho: #5a1533; --ouro: #f6cf7d;
-  --acento: light-dark(#8a1f4d, #f2a5c3);
-}
 * { box-sizing: border-box; min-width: 0; }
 body { margin: 0; background: var(--fundo); color: var(--texto); font: 17px/1.5 system-ui, "Segoe UI", Roboto, sans-serif; overflow-wrap: anywhere; }
 h1, h2, h3, p, dl, dd { margin: 0; }
 .largura { width: min(100% - 32px, 1040px); margin-inline: auto; }
 
-header { background: var(--vinho); color: #fff; padding: 28px 0 36px; }
-#subtitulo { color: var(--ouro); font-weight: 600; }
+header { background: var(--topo); color: var(--topo-texto); padding: 28px 0 36px; }
+#subtitulo { color: var(--destaque); font-weight: 600; }
 h1 { font-size: 22px; line-height: 1.2; font-weight: 600; }
 #destaque { margin-top: 28px; }
-.quando { color: var(--ouro); font-weight: 600; }
+.quando { color: var(--destaque); font-weight: 600; }
 #destaque h2 { font-size: clamp(32px, 8vw, 48px); line-height: 1.08; margin: 4px 0 10px; text-wrap: balance; }
 .data { font-size: 20px; font-weight: 600; }
 .data::first-letter { text-transform: uppercase; }
@@ -27,19 +20,19 @@ dl > div { display: grid; grid-template-columns: 6em 1fr; gap: 10px; padding: 9p
 dt { color: var(--fraco); font-size: 16px; overflow-wrap: normal; }
 dd { font-weight: 600; }
 dd span { display: block; }
-mark { background: var(--ouro); color: #2a1620; border-radius: 4px; padding: 0 5px; }
-header dl > div { border-color: #ffffff2e; }
-header dt { color: #f0d3de; }
+mark { background: var(--destaque); color: var(--sobre-destaque); border-radius: 4px; padding: 0 5px; }
+header dl > div { border-color: var(--topo-linha); }
+header dt { color: var(--topo-fraco); }
 
 button { font: inherit; font-weight: 600; min-height: 46px; margin-top: 20px; padding: 8px 18px; border-radius: 10px; border: 1.5px solid var(--acento); background: none; color: var(--acento); cursor: pointer; }
-header button { border-color: var(--ouro); color: var(--ouro); }
-:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
+header button { border-color: var(--destaque); color: var(--destaque); }
+:focus-visible { outline: 3px solid var(--destaque); outline-offset: 2px; }
 
 main { padding: 24px 0; }
 #aviso { background: light-dark(#fdf0d0, #463512); padding: 12px 16px; border-radius: 10px; margin-bottom: 20px; }
 #filtros { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; max-width: 480px; }
-#filtros label { color: #f0d3de; }
-#filtros select { color: #fff; background: #6f2143; border-color: #ffffff3d; }
+#filtros label { color: var(--topo-fraco); }
+#filtros select { color: var(--topo-texto); background: var(--topo-campo); border-color: var(--topo-linha); }
 #filtros option { color: #2a1620; background: #fff; }
 label { color: var(--fraco); font-size: 15px; }
 select { display: block; width: 100%; min-height: 46px; margin-top: 4px; padding: 8px 10px; font: inherit; font-size: 17px; color: var(--texto); background: var(--cartao); border: 1.5px solid var(--linha); border-radius: 10px; }
@@ -65,14 +58,14 @@ footer { color: var(--fraco); font-size: 15px; padding-bottom: 32px; }
 .musica + .musica { margin-top: 6px; }
 .links { display: flex; flex-wrap: wrap; gap: 0 22px; }
 .links a { display: inline-block; padding: 7px 0; font-size: 16px; font-weight: 500; color: var(--acento); text-underline-offset: 4px; }
-header .links a { color: var(--ouro); }
+header .links a { color: var(--destaque); }
 
 #cifra { width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 0 0 40px; border: 0; background: var(--fundo); color: var(--texto); overflow-y: auto; }
-#cifra .topo { position: sticky; top: 0; z-index: 1; background: var(--vinho); color: #fff; padding: 12px 0 14px; }
-#cifra .topo button { margin: 0; border-color: var(--ouro); color: var(--ouro); }
+#cifra .topo { position: sticky; top: 0; z-index: 1; background: var(--topo); color: var(--topo-texto); padding: 12px 0 14px; }
+#cifra .topo button { margin: 0; border-color: var(--destaque); color: var(--destaque); }
 #cifra-fechar { float: right; margin-left: 16px !important; }
 #cifra h2 { font-size: 24px; line-height: 1.2; text-wrap: balance; }
-#cifra-info { color: #f0d3de; font-size: 15px; }
+#cifra-info { color: var(--topo-fraco); font-size: 15px; }
 .tom { clear: both; display: flex; align-items: center; gap: 10px; padding-top: 12px; }
 .tom strong { min-width: 2.6em; text-align: center; font-size: 22px; }
 .tom button { min-width: 46px; }
@@ -89,25 +82,25 @@ body:has(dialog[open]) { overflow: hidden; }
 
 .sem-cifras .ver-cifra, .sem-letras .ver-letra { display: none; }
 .chaves { grid-column: 1 / -1; display: flex; gap: 24px; }
-#filtros .chaves label { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 16px; color: #fff; cursor: pointer; }
-.chaves input { appearance: none; flex: none; width: 46px; height: 26px; margin: 0; padding: 3px; border-radius: 13px; background: #8d4a66; cursor: pointer; transition: background .15s; }
+#filtros .chaves label { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 16px; color: var(--topo-texto); cursor: pointer; }
+.chaves input { appearance: none; flex: none; width: 46px; height: 26px; margin: 0; padding: 3px; border-radius: 13px; background: var(--topo-chave); cursor: pointer; transition: background .15s; }
 .chaves input::before { content: ""; display: block; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: transform .15s; }
-.chaves input:checked { background: var(--ouro); }
-.chaves input:checked::before { transform: translateX(20px); background: var(--vinho); }
+.chaves input:checked { background: var(--destaque); }
+.chaves input:checked::before { transform: translateX(20px); background: var(--topo); }
 
-#calendario { background: #481027; border-radius: 14px; padding: 12px 14px 14px; }
+#calendario { background: var(--topo-painel); border-radius: 14px; padding: 12px 14px 14px; }
 .mes { display: flex; align-items: center; justify-content: space-between; }
 .mes h2 { font-size: 17px; font-weight: 600; }
 .mes h2::first-letter { text-transform: uppercase; }
-#calendario button { margin: 0; padding: 0; border: 0; color: #fff; }
-#calendario .mes button { width: 44px; min-height: 44px; font-size: 26px; line-height: 1; color: var(--ouro); }
+#calendario button { margin: 0; padding: 0; border: 0; color: var(--topo-texto); }
+#calendario .mes button { width: 44px; min-height: 44px; font-size: 26px; line-height: 1; color: var(--destaque); }
 #dias { display: grid; grid-template-columns: repeat(7, 1fr); justify-items: center; row-gap: 2px; }
-.semana { font-size: 14px; color: #d9b3c1; }
-#calendario .casa { display: grid; place-content: center; position: relative; width: 40px; height: 40px; min-height: 0; border-radius: 50%; font-size: 16px; font-weight: 400; color: #d9b3c1; }
-#calendario button.casa { font-weight: 700; color: #fff; }
-#calendario button.casa::after { content: ""; position: absolute; bottom: 3px; left: calc(50% - 3.5px); width: 7px; height: 7px; border-radius: 50%; background: var(--ouro); }
-#calendario button.casa:hover { background: #6f2143; }
-#calendario .hoje { box-shadow: inset 0 0 0 1.5px #d9b3c1; }
+.semana { font-size: 14px; color: var(--topo-fraco); }
+#calendario .casa { display: grid; place-content: center; position: relative; width: 40px; height: 40px; min-height: 0; border-radius: 50%; font-size: 16px; font-weight: 400; color: var(--topo-fraco); }
+#calendario button.casa { font-weight: 700; color: var(--topo-texto); }
+#calendario button.casa::after { content: ""; position: absolute; bottom: 3px; left: calc(50% - 3.5px); width: 7px; height: 7px; border-radius: 50%; background: var(--destaque); }
+#calendario button.casa:hover { background: var(--topo-campo); }
+#calendario .hoje { box-shadow: inset 0 0 0 1.5px var(--topo-fraco); }
 #destaque article { scroll-margin-top: 12px; }
 
 /* No celular o calendário vem depois do próximo evento; no computador, fica à direita. */
@@ -120,3 +113,6 @@ body:has(dialog[open]) { overflow: hidden; }
   #filtros { width: calc(50% - 20px); max-width: none; }
   #destaque .corpo { clear: both; }
 }
+
+/* Só para escolher as cores; sai quando a escolha estiver feita. */
+#provador { position: fixed; z-index: 5; right: 12px; bottom: 12px; display: grid; gap: 8px; width: 250px; padding: 8px 12px 12px; border-radius: 14px; background: var(--cartao); border: 1px solid var(--linha); box-shadow: 0 6px 24px #0005; }

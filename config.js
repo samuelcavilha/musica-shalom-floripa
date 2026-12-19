@@ -3,6 +3,9 @@ const CONFIG = {
   titulo: "Ministério de Música",
   subtitulo: "Shalom Florianópolis",
 
+  // Esquema de cores: um dos nomes do cores.css.
+  cores: "vinho",
+
   // Link da aba "Agenda" publicada como CSV (Arquivo → Compartilhar → Publicar na web).
   // Enquanto for "exemplo.csv", a página mostra dados fictícios.
   csv: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRWFUGddjQGvkNeZSD1Kda8jWvElgbw8kd2_2jfbtWatXqKyOTdrCgDRyY-9-O5llLLAHU_9Rhn_pNv/pub?gid=819218294&single=true&output=csv",

@@ -1,0 +1,50 @@
+/* Esquemas de cores. O escolhido fica em "cores", no config.js. */
+:root { color-scheme: light dark; }
+
+/* Vinho (atual) */
+:root, :root[data-cores="vinho"] {
+  --topo: #5a1533; --topo-texto: #ffffff; --topo-fraco: #f0d3de; --topo-campo: #6f2143; --topo-painel: #481027; --topo-chave: #8d4a66; --topo-linha: #8a5069; --destaque: #f6cf7d; --sobre-destaque: #2a1620;
+  --fundo: light-dark(#fffdfb, #1a0f14); --cartao: light-dark(#ffffff, #26171e); --texto: light-dark(#2a1620, #f5e9ee); --fraco: light-dark(#6d5560, #c0a5b0); --linha: light-dark(#ecdfe4, #432c36); --acento: light-dark(#8a1f4d, #f2a5c3);
+}
+
+/* Azul-noite e dourado */
+:root[data-cores="noite"] {
+  --topo: #14284b; --topo-texto: #ffffff; --topo-fraco: #cbd8ee; --topo-campo: #223a66; --topo-painel: #0e1e3a; --topo-chave: #4f6590; --topo-linha: #465b86; --destaque: #ffce5c; --sobre-destaque: #14284b;
+  --fundo: light-dark(#fbfcfe, #0d1422); --cartao: light-dark(#ffffff, #172136); --texto: light-dark(#16213a, #e8eefa); --fraco: light-dark(#55617a, #a3b1cc); --linha: light-dark(#dde4f0, #2c3a58); --acento: light-dark(#1f4fa3, #9cc0ff);
+}
+
+/* Verde-mata e lima */
+:root[data-cores="mata"] {
+  --topo: #14432f; --topo-texto: #ffffff; --topo-fraco: #cce5d6; --topo-campo: #1f5a41; --topo-painel: #0d3323; --topo-chave: #4b7f66; --topo-linha: #42745d; --destaque: #d3ec8a; --sobre-destaque: #14432f;
+  --fundo: light-dark(#fcfdfa, #0c1611); --cartao: light-dark(#ffffff, #15241c); --texto: light-dark(#14261d, #e6f2ea); --fraco: light-dark(#51655a, #a2b8ab); --linha: light-dark(#dbe7df, #29402f); --acento: light-dark(#1c6b47, #9fdcb4);
+}
+
+/* Petróleo e coral */
+:root[data-cores="petroleo"] {
+  --topo: #0c4650; --topo-texto: #ffffff; --topo-fraco: #c4e2e6; --topo-campo: #175c68; --topo-painel: #083640; --topo-chave: #458089; --topo-linha: #3b747e; --destaque: #ffb08f; --sobre-destaque: #0c4650;
+  --fundo: light-dark(#fbfdfd, #0a1618); --cartao: light-dark(#ffffff, #132528); --texto: light-dark(#10282c, #e3f1f3); --fraco: light-dark(#4e6468, #9fb8bc); --linha: light-dark(#d8e6e8, #27403f); --acento: light-dark(#a8431b, #ffb08f);
+}
+
+/* Roxo e rosa */
+:root[data-cores="roxo"] {
+  --topo: #38216b; --topo-texto: #ffffff; --topo-fraco: #dcd1f5; --topo-campo: #4b3186; --topo-painel: #2b1756; --topo-chave: #7860b3; --topo-linha: #65509a; --destaque: #ffbfdc; --sobre-destaque: #38216b;
+  --fundo: light-dark(#fdfcff, #130e1f); --cartao: light-dark(#ffffff, #1f1832); --texto: light-dark(#221640, #efeafb); --fraco: light-dark(#625a78, #b3a9cc); --linha: light-dark(#e5dff2, #382d55); --acento: light-dark(#6633c2, #cbb2ff);
+}
+
+/* Grafite e laranja */
+:root[data-cores="grafite"] {
+  --topo: #24272c; --topo-texto: #ffffff; --topo-fraco: #d0d3d8; --topo-campo: #363a41; --topo-painel: #191b1f; --topo-chave: #6b717b; --topo-linha: #50555e; --destaque: #ffa552; --sobre-destaque: #24272c;
+  --fundo: light-dark(#fafafa, #121315); --cartao: light-dark(#ffffff, #1e2023); --texto: light-dark(#1f2124, #ededef); --fraco: light-dark(#5c6068, #a9adb5); --linha: light-dark(#e2e3e6, #34373c); --acento: light-dark(#a84a00, #ffa552);
+}
+
+/* Claro e azul */
+:root[data-cores="claro"] {
+  --topo: light-dark(#ffffff, #15171b); --topo-texto: light-dark(#1b2230, #f1f3f7); --topo-fraco: light-dark(#566074, #a9b2c2); --topo-campo: light-dark(#f3f5f9, #23272e); --topo-painel: light-dark(#f1f4fa, #1d2026); --topo-chave: light-dark(#8b95a7, #5b6474); --topo-linha: light-dark(#d5dbe6, #3a414d); --destaque: light-dark(#1d55c9, #8fb8ff); --sobre-destaque: light-dark(#ffffff, #10203f);
+  --fundo: light-dark(#f6f7fa, #0f1114); --cartao: light-dark(#ffffff, #1a1d22); --texto: light-dark(#1b2230, #eceff4); --fraco: light-dark(#566074, #a5aebd); --linha: light-dark(#dde2eb, #303640); --acento: light-dark(#1d55c9, #8fb8ff);
+}
+
+/* Céu e azul-marinho */
+:root[data-cores="ceu"] {
+  --topo: light-dark(#cfe4f8, #12304d); --topo-texto: light-dark(#10294a, #f0f7ff); --topo-fraco: light-dark(#3a5474, #b9d2ea); --topo-campo: light-dark(#e3f0fc, #1e4468); --topo-painel: light-dark(#bcd8f2, #0c243c); --topo-chave: light-dark(#6c8bad, #4d7196); --topo-linha: light-dark(#9dbfe0, #37597b); --destaque: light-dark(#12408a, #ffd98a); --sobre-destaque: light-dark(#ffffff, #12304d);
+  --fundo: light-dark(#fbfdff, #0c141c); --cartao: light-dark(#ffffff, #162330); --texto: light-dark(#10294a, #e6f0fa); --fraco: light-dark(#4d6079, #a2b6ca); --linha: light-dark(#d9e6f2, #2a3d50); --acento: light-dark(#12408a, #9fcbf7);
+}
